@@ -1,0 +1,32 @@
+import requests
+
+# Replace with your GitHub username and Personal Access Token
+username = "YOUR_GITHUB_USERNAME"
+token = "YOUR_PERSONAL_ACCESS_TOKEN"
+
+# Repository details
+repo_name = "MyPythonRepository"
+description = "Repository created using Python"
+
+url = "https://api.github.com/user/repos"
+
+headers = {
+    "Authorization": f"token {token}",
+    "Accept": "application/vnd.github.v3+json"
+}
+
+data = {
+    "name": repo_name,
+    "description": description,
+    "private": False
+}
+
+response = requests.post(url, json=data, headers=headers)
+
+if response.status_code == 201:
+    print("Repository created successfully!")
+    print("Repository URL:", response.json()["html_url"])
+else:
+    print("Failed to create repository.")
+    print("Status Code:", response.status_code)
+    print("Error:", response.json())
